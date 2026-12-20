@@ -1,0 +1,22 @@
+{
+  "title": "genecert: Exact Zero-False-Negative k-mer Jaccard and Containment Screening via Query-Weighted OR-Folded Bit-Planes",
+  "description": "Version 1.0.0. Standalone ISO C++20 exact zero-false-negative k-mer Jaccard and containment screening library (genecert.hpp), falsifier (genecert_smoke.cpp), and hash-disjoint standalone verifier (genecert_verify.cpp). Dual-ISA verified byte-identically across x86_64 and aarch64 (digest 522e578a): 0 false negatives/positives across 112 synthetic queries x 5 exact engines vs a scalar oracle, 5/5 planted mutants caught under -O3 and ASan+UBSan (including a mutant demonstrating that unweighted OR-folding drops true hits), 28.8x/8.4x/7.2x fewer bytes touched than an exact inverted-list engine on dense synthetic workloads, and an honest 8.05x loss on sparse queries (|Q| = 64..160). Synthetic splitmix64 data only; real genome benchmarks deferred. Priority is unassessed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "exact k-mer screening",
+    "Jaccard similarity",
+    "containment search",
+    "bit-planes",
+    "C++20"
+  ]
+}

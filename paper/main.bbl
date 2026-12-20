@@ -1,0 +1,36 @@
+\begin{thebibliography}{1}
+
+\bibitem{Bingmann2019cobs}
+Timo Bingmann, Phelim Bradley, Florian Gauger, and Zamin Iqbal.
+\newblock {COBS}: A compact bit-sliced signature index.
+\newblock {\em SPIRE 2019, LNCS}, 11811:285--303, 2019.
+\newblock \url{https://doi.org/10.1007/978-3-030-32686-9_21}.
+
+\bibitem{Crick2026certmaxsim}
+Keven Crick.
+\newblock {CertMaxSim}: Certified bit-plane screening for late-interaction
+  retrieval.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.25386425}, December 2026.
+
+\bibitem{Crick2026exacttanimoto}
+Keven Crick.
+\newblock {ExactTanimoto}: Certified zero-false-negative bit-plane screening
+  for chemical fingerprints.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.25377407}, December 2026.
+
+\bibitem{Ondov2016mash}
+Brian~D. Ondov, Todd~J. Treangen, P{\'a}ll Melsted, Adam~B. Mallonee,
+  Nicholas~H. Bergman, Sergey Koren, and Adam~M. Phillippy.
+\newblock Mash: fast genome and metagenome distance estimation using {MinHash}.
+\newblock {\em Genome Biology}, 17:132, 2016.
+\newblock \url{https://doi.org/10.1186/s13059-016-0997-x}.
+
+\bibitem{Swamidass2007bounds}
+S.~Joshua Swamidass and Pierre Baldi.
+\newblock Bounds and algorithms for fast exact searches of chemical
+  fingerprints in linear and sublinear time.
+\newblock {\em Journal of Chemical Information and Modeling}, 47(2):302--317,
+  2007.
+\newblock \url{https://doi.org/10.1021/ci600358f}.
+
+\end{thebibliography}

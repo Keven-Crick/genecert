@@ -1,0 +1,89 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,top=0.88in,bottom=0.90in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={genecert: Exact Zero-False-Negative k-mer Jaccard and Containment Screening via Query-Weighted OR-Folded Bit-Planes},
+  pdfauthor={Keven Crick},
+  pdfsubject={Exact k-mer Screening, Jaccard, Containment, OR-Folded Bit-Planes, Hash-Disjoint Verifier, C++20}
+]{hyperref}
+\emergencystretch=2.6em
+
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintAmber}{HTML}{FEF7EC}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{genecert: Exact Zero-False-Negative k-mer Screening via Query-Weighted OR-Folded Bit-Planes}}
+\fancyhead[R]{\footnotesize\color{SlateText}Version 1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} \texttt{genecert}: Exact Zero-False-Negative $k$-mer Jaccard and Containment\\[4pt]
+  Screening via Query-Weighted OR-Folded Bit-Planes}\\[11pt]
+  {\large\bfseries Keven Crick}\\[4pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 20, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad ISO C++20 (Hash-Disjoint Verifier)}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+\texttt{genecert} is a standalone ISO C++20 exact $k$-mer screening library (\texttt{src/genecert.hpp}), falsifier (\texttt{src/genecert\_smoke.cpp}), and hash-disjoint standalone verifier (\texttt{src/genecert\_verify.cpp}) extending exact folded bit-plane screening~\cite{Swamidass2007bounds,Crick2026exacttanimoto,Crick2026certmaxsim} from short chemical fingerprints to variable-cardinality asymmetric containment ($C(B, Q)$, $C(Q, B)$) and large-cardinality Jaccard ($J(Q, B)$) queries (cf.\ Mash~\cite{Ondov2016mash}, COBS~\cite{Bingmann2019cobs}, sourmash, and Raptor/HIBF). Because naive unweighted OR-folding ($\mathrm{popcount}(\mathrm{fold}_{\mathrm{OR}}(Q) \mathbin{\&} \mathrm{fold}_{\mathrm{OR}}(B)) \ge |Q \cap B|$) is \textbf{mathematically false} whenever any folded block contains $\ge 2$ shared bits (explicitly demonstrated by a planted mutant that silently drops true hits), \texttt{genecert} decomposes per-block query popcounts $q_j = |Q \cap G_j|$ into $R = \lfloor \log_2 f \rfloor + 1$ bit-plane masks $M_r(Q)$ to compute the sound exact upper bound $U_{\mathrm{OR}}^{(f)}(Q, B) = \sum_{r=0}^{R-1} 2^r\,\mathrm{popcount}(M_r(Q) \mathbin{\&} F_{\mathrm{OR}}^{(f)}(B))$ alongside the dual miss bound $U_{\mathrm{miss}}^{(f)}(Q, B)$, followed by exact lossless refinement over $\mathbb{Z}$. Across $112$ synthetic queries $\times$ $5$ exact engines on both \texttt{x86\_64} and \texttt{aarch64} (byte-identical digest \texttt{522e578a\ldots}), \texttt{genecert} achieves $0$ false negatives / $0$ false positives, catches $5/5$ planted mutants under \texttt{-O3} and \texttt{ASan+UBSan}, and touches $28.8\times$ (phylo Jaccard), $8.4\times$ ($C(B, Q)$), and $7.2\times$ ($C(Q, B)$) fewer bytes than an exact inverted-list engine on dense synthetic workloads, \textbf{while honestly touching $8.05\times$ more bytes on sparse queries ($|Q| \in [64, 160]$)}. \textbf{Synthetic \texttt{splitmix64} data only; real genome benchmarks are deferred. Priority is unassessed.}
+\end{abstract}
+
+\begin{epistemicbox}{Dual-ISA Verification, Honest Sparse-Query Loss, and Scope}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Dual-ISA Verification:} Byte-identical cross-ISA digest (\texttt{522e578a\ldots}) across \texttt{x86\_64} and \texttt{aarch64}; $0$ false negatives and $0$ false positives vs.\ a scalar oracle across $112$ queries $\times$ $5$ exact engines; $5/5$ planted mutants caught under \texttt{-O3} and \texttt{ASan+UBSan} (including the false unweighted OR-fold inequality).
+  \item \textbf{Honest Crossover Disclosure:} Reduces bytes touched by $28.8\times$ (phylo Jaccard, $\tau \in \{0.7, 0.9\}$), $8.4\times$ (metagenome containment $B \subseteq Q$), and $7.2\times$ (rich-contig $Q \subseteq B$) vs.\ an exact inverted list, while chemistry-style XOR-folding prunes nothing at genomic scale; \textbf{loses by $8.05\times$ more bytes touched on sparse queries ($|Q| = 64$--$160$)}; non-authoritative in-RAM scalar wall time wins on $2$ workloads and loses on $2$.
+  \item \textbf{Strict Scope Limits:} Synthetic \texttt{splitmix64} bitvectors only; real pangenome / metagenome datasets are deferred. Prior art includes Mash~\cite{Ondov2016mash}, COBS~\cite{Bingmann2019cobs}, Swamidass--Baldi~\cite{Swamidass2007bounds}, sourmash, Raptor/HIBF, \texttt{ExactTanimoto}~\cite{Crick2026exacttanimoto}, and \texttt{CertMaxSim}~\cite{Crick2026certmaxsim}. Dated December~20, 2026; \textbf{priority is unassessed}.
+\end{itemize}
+\end{epistemicbox}
+
+{\footnotesize\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

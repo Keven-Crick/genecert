@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use genecert, please cite it as below."
+type: software
+title: "genecert: Exact Zero-False-Negative k-mer Jaccard and Containment Screening via Query-Weighted OR-Folded Bit-Planes"
+version: 1.0.0
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/genecert"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+keywords:
+  - exact k-mer screening
+  - Jaccard similarity
+  - containment search
+  - folded bit-planes
+  - C++20
