@@ -4,6 +4,7 @@ type: software
 title: "genecert: Exact Zero-False-Negative k-mer Jaccard and Containment Screening via Query-Weighted OR-Folded Bit-Planes"
 version: 1.0.0
 date-released: 2026-12-20
+doi: "10.5281/zenodo.25445597"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/genecert"
 authors:
